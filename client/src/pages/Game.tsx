@@ -3,13 +3,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import { 
   ChevronUp, ChevronDown, ChevronLeft, ChevronRight, 
   Activity, Ghost, Skull, ShieldAlert, Package, 
-  Eye, Move, LogOut, RefreshCcw
+  Eye, Move, LogOut, RefreshCcw, Zap
 } from "lucide-react";
-import { useQuery, useMutation } from "@tanstack/react-query";
-import { api, buildUrl } from "@shared/routes";
-import { queryClient, apiRequest } from "@/lib/queryClient";
+import { useMutation } from "@tanstack/react-query";
+import { api } from "@shared/routes";
+import { apiRequest } from "@/lib/queryClient";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { useToast } from "@/hooks/use-toast";
 import type { GameSession, GameStateResponse } from "@shared/schema";
@@ -19,6 +18,7 @@ export default function Game() {
   const [session, setSession] = useState<GameSession | null>(null);
   const [eventLog, setEventLog] = useState<string[]>([]);
   const [horrorFlash, setHorrorFlash] = useState(false);
+  const [glitchIntensity, setGlitchIntensity] = useState(0);
 
   // Start game mutation
   const startMutation = useMutation({
@@ -46,153 +46,192 @@ export default function Game() {
     onSuccess: (data) => {
       if (!data) return;
       setSession(data.session);
-      setEventLog(prev => [data.event, ...prev].slice(0, 5));
+      setEventLog(prev => [data.event, ...prev].slice(0, 10));
       if (data.horrorTriggered) {
         setHorrorFlash(true);
-        setTimeout(() => setHorrorFlash(false), 500);
+        setGlitchIntensity(prev => prev + 0.1);
+        setTimeout(() => setHorrorFlash(false), 300);
       }
       if (data.session.isGameOver) {
         toast({
           variant: "destructive",
-          title: "GAME OVER",
-          description: "You have perished in the echoes."
+          title: "FATALITY",
+          description: "History has claimed another soul."
         });
       }
     }
   });
 
+  useEffect(() => {
+    if (glitchIntensity > 0) {
+      const timer = setTimeout(() => setGlitchIntensity(prev => Math.max(0, prev - 0.01)), 100);
+      return () => clearTimeout(timer);
+    }
+  }, [glitchIntensity]);
+
   if (!session) {
     return (
-      <div className="h-screen w-full flex items-center justify-center bg-black text-white p-4">
-        <div className="max-w-md w-full text-center space-y-8">
+      <div className="h-screen w-full flex items-center justify-center bg-black text-white p-4 relative overflow-hidden">
+        {/* Grain Overlay */}
+        <div className="absolute inset-0 opacity-10 pointer-events-none mix-blend-overlay bg-[url('https://www.transparenttextures.com/patterns/asfalt-dark.png')]" />
+        
+        <div className="max-w-md w-full text-center space-y-12 z-10">
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="space-y-4"
+            initial={{ opacity: 0, y: -50 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="space-y-6"
           >
-            <Skull className="w-20 h-20 text-red-600 mx-auto animate-pulse" />
-            <h1 className="text-4xl font-display font-black tracking-tighter">FOREST OF ECHOES</h1>
-            <p className="font-mono text-gray-500">The house remembers every step.</p>
+            <div className="relative inline-block">
+              <Skull className="w-24 h-24 text-red-700 mx-auto drop-shadow-[0_0_15px_rgba(185,28,28,0.5)]" />
+              <motion.div 
+                animate={{ opacity: [0, 1, 0] }}
+                transition={{ duration: 0.1, repeat: Infinity, repeatDelay: 5 }}
+                className="absolute inset-0 text-red-500/20 blur-sm"
+              >
+                <Skull className="w-24 h-24 mx-auto" />
+              </motion.div>
+            </div>
+            <h1 className="text-6xl font-display font-black tracking-tighter text-white drop-shadow-2xl">
+              ANCIENT <span className="text-red-700">HORRORS</span>
+            </h1>
+            <p className="font-mono text-gray-500 text-sm tracking-widest uppercase">Chronicles of 824 AD</p>
           </motion.div>
+
           <Button 
             onClick={() => startMutation.mutate()}
             disabled={startMutation.isPending}
-            className="w-full h-16 bg-red-950 hover:bg-red-900 border-red-800 text-white font-display text-xl uppercase tracking-widest"
+            className="w-full h-20 bg-transparent hover:bg-red-950/20 border-2 border-red-900 text-red-500 font-display text-2xl uppercase tracking-[0.3em] transition-all duration-500 hover:shadow-[0_0_30px_rgba(153,27,27,0.4)] relative group overflow-hidden"
           >
-            {startMutation.isPending ? "Awakening..." : "Enter the Nightmare"}
+            <div className="absolute inset-0 bg-red-900/10 -translate-x-full group-hover:translate-x-0 transition-transform duration-500" />
+            <span className="relative z-10">{startMutation.isPending ? "RESURRECTING..." : "DESCEND"}</span>
           </Button>
         </div>
       </div>
     );
   }
 
-  const posX = session.posX;
-  const posY = session.posY;
-
   return (
-    <div className="h-screen w-full bg-black text-white relative overflow-hidden flex flex-col">
+    <div className="h-screen w-full bg-black text-white relative overflow-hidden flex flex-col font-mono">
+      {/* CRT Scanline Effect */}
+      <div className="absolute inset-0 pointer-events-none z-[60] bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.1)_50%),linear-gradient(90deg,rgba(255,0,0,0.03),rgba(0,255,0,0.01),rgba(0,0,255,0.03))] bg-[length:100%_4px,3px_100%] opacity-20" />
+      
+      {/* Vignette */}
+      <div className="absolute inset-0 pointer-events-none z-[55] shadow-[inset_0_0_150px_rgba(0,0,0,0.9)]" />
+
+      {/* Horror Flash */}
       <AnimatePresence>
         {horrorFlash && (
           <motion.div 
             initial={{ opacity: 0 }}
-            animate={{ opacity: 0.2 }}
+            animate={{ opacity: 0.4 }}
             exit={{ opacity: 0 }}
-            className="absolute inset-0 bg-red-600 z-50 pointer-events-none mix-blend-overlay"
+            className="absolute inset-0 bg-red-900 z-[100] pointer-events-none mix-blend-color-dodge"
           />
         )}
       </AnimatePresence>
 
-      {/* Top HUD */}
-      <div className="p-4 border-b border-white/10 flex justify-between items-center bg-black/80 backdrop-blur-sm z-40">
-        <div className="flex items-center gap-4">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <Activity className="w-4 h-4 text-red-600 animate-pulse" />
-              <span className="text-xs font-mono uppercase tracking-widest text-gray-500">Sanity</span>
+      {/* HUD */}
+      <div className="p-6 border-b border-red-950/30 flex justify-between items-center bg-black/90 backdrop-blur-md z-40 relative">
+        <div className="flex items-center gap-8">
+          <div className="space-y-2">
+            <div className="flex items-center gap-2 text-red-800">
+              <Zap className="w-3 h-3 fill-current" />
+              <span className="text-[10px] uppercase tracking-[0.2em] font-black">Life Force</span>
             </div>
-            <Progress value={session.health} className="h-1 w-32 bg-gray-900" />
+            <div className="w-48 h-1.5 bg-red-950/20 rounded-full overflow-hidden border border-red-900/10">
+              <motion.div 
+                animate={{ width: `${session.health}%` }}
+                className="h-full bg-red-700 shadow-[0_0_10px_rgba(185,28,28,0.5)]"
+              />
+            </div>
           </div>
         </div>
-        <div className="text-center">
-          <div className="text-[10px] font-mono uppercase text-gray-600">Location</div>
-          <div className="text-sm font-display font-bold tracking-widest">{session.location}</div>
+
+        <div className="absolute left-1/2 -translate-x-1/2 text-center">
+          <div className="text-[8px] uppercase tracking-[0.5em] text-red-900 mb-1 font-black">History Active</div>
+          <div className="text-xs font-display font-black tracking-[0.2em] text-red-100 uppercase">{session.storyType?.replace('_', ' ')}</div>
         </div>
+
         <Button 
           variant="ghost" 
           size="icon" 
           onClick={() => setSession(null)}
-          className="text-gray-600 hover:text-white"
+          className="text-red-900 hover:text-red-500 hover:bg-transparent transition-colors"
         >
           <LogOut className="w-4 h-4" />
         </Button>
       </div>
 
-      {/* Main Viewport */}
-      <div className="flex-1 relative bg-black flex items-center justify-center overflow-hidden">
-        {/* Dynamic Room Visualizer (Abstract) */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div 
-            className="w-full h-full transition-all duration-1000 ease-in-out opacity-20 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white/10 via-transparent to-transparent"
-            style={{ 
-              transform: `scale(${1 + Math.abs(posX + posY) * 0.1}) translate(${posX * 10}px, ${posY * 10}px)`,
-              filter: `blur(${horrorFlash ? '20px' : '4px'})`
-            }}
-          />
-        </div>
+      {/* Environment View */}
+      <div className="flex-1 relative bg-[#050000] flex items-center justify-center overflow-hidden">
+        {/* Procedural Visual Noise */}
+        <div className="absolute inset-0 opacity-20 pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
+        
+        {/* Dynamic Shadow World */}
+        <div 
+          className="absolute inset-0 transition-all duration-[2000ms] ease-out opacity-40 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-red-900/10 via-black to-black"
+          style={{ 
+            transform: `scale(${1 + Math.abs(session.posX + session.posY) * 0.05}) translate(${session.posX * 2}px, ${session.posY * 2}px)`,
+            filter: `blur(${10 + glitchIntensity * 100}px)`
+          }}
+        />
 
-        {/* 3D-ish Movement Indicator */}
-        <div className="relative z-10 text-center space-y-4">
+        {/* Narrative Core */}
+        <div className="relative z-10 max-w-2xl w-full px-8 text-center space-y-12">
           <motion.div 
-            key={`${posX}-${posY}`}
-            initial={{ opacity: 0, scale: 0.9, y: 10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            className="font-mono text-gray-700 text-[100px] font-black pointer-events-none select-none"
+            key={`${session.posX}-${session.posY}`}
+            initial={{ opacity: 0, scale: 1.1 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="space-y-8"
           >
-            {posX}:{posY}
+            <div className="text-red-900/20 text-9xl font-black absolute inset-0 flex items-center justify-center select-none pointer-events-none tracking-tighter">
+              {session.posX}:{session.posY}
+            </div>
+            
+            <div className="relative bg-black/60 backdrop-blur-xl p-10 border border-red-950/20 shadow-2xl">
+              <div className="absolute -top-3 left-6 px-3 bg-red-900 text-black text-[8px] font-black uppercase tracking-[0.3em]">Neural Feed</div>
+              <p className="text-lg md:text-xl text-red-100 font-display leading-relaxed tracking-wide">
+                {eventLog[0]}
+              </p>
+            </div>
           </motion.div>
-          
-          <div className="bg-black/40 backdrop-blur-md p-6 border border-white/5 max-w-sm mx-auto">
-            <p className="text-sm font-mono text-gray-300 italic leading-relaxed">
-              {eventLog[0]}
-            </p>
-          </div>
         </div>
 
-        {/* Interaction Prompts */}
-        <div className="absolute top-1/2 right-8 -translate-y-1/2 flex flex-col gap-4">
+        {/* Action Interface */}
+        <div className="absolute bottom-12 right-12 flex flex-col gap-6 z-50">
           <Button 
             variant="outline" 
             size="icon" 
             onClick={() => actionMutation.mutate({ type: "explore" })}
-            className="rounded-full w-12 h-12 border-white/20 hover:border-white/50 bg-black/50"
+            className="rounded-none w-14 h-14 border-red-900/30 hover:border-red-500 bg-black/80 hover:bg-red-950/10 transition-all duration-500"
           >
-            <Eye className="w-5 h-5" />
+            <Eye className="w-6 h-6 text-red-800" />
           </Button>
           <Button 
             variant="outline" 
             size="icon" 
-            onClick={() => actionMutation.mutate({ type: "pick" })}
-            className="rounded-full w-12 h-12 border-white/20 hover:border-white/50 bg-black/50"
+            onClick={() => actionMutation.mutate({ type: "run" })}
+            className="rounded-none w-14 h-14 border-red-900/30 hover:border-red-500 bg-black/80 hover:bg-red-950/10 transition-all duration-500 group"
           >
-            <Package className="w-5 h-5" />
+            <RefreshCcw className="w-6 h-6 text-red-800 group-hover:rotate-180 transition-transform duration-700" />
           </Button>
         </div>
       </div>
 
-      {/* Bottom Controls */}
-      <div className="p-8 border-t border-white/10 bg-black/90 z-40">
-        <div className="max-w-lg mx-auto grid grid-cols-2 gap-12 items-center">
-          {/* Movement Pad */}
-          <div className="grid grid-cols-3 gap-2 w-32 mx-auto">
+      {/* Control Surface */}
+      <div className="h-64 border-t border-red-950/30 bg-black/95 z-40 relative grid grid-cols-12 gap-0">
+        {/* Navigation Grid */}
+        <div className="col-span-4 border-r border-red-950/10 flex items-center justify-center p-8">
+          <div className="grid grid-cols-3 gap-3 w-40">
             <div />
             <Button 
               size="icon" 
               variant="outline"
               disabled={actionMutation.isPending || session.isGameOver}
               onClick={() => actionMutation.mutate({ type: "move", direction: "forward" })}
-              className="w-10 h-10 border-white/10 hover:bg-white/5"
+              className="w-12 h-12 rounded-none border-red-900/20 hover:border-red-500 hover:bg-red-950/10"
             >
-              <ChevronUp className="w-6 h-6" />
+              <ChevronUp className="w-5 h-5 text-red-900" />
             </Button>
             <div />
             <Button 
@@ -200,64 +239,71 @@ export default function Game() {
               variant="outline"
               disabled={actionMutation.isPending || session.isGameOver}
               onClick={() => actionMutation.mutate({ type: "move", direction: "left" })}
-              className="w-10 h-10 border-white/10 hover:bg-white/5"
+              className="w-12 h-12 rounded-none border-red-900/20 hover:border-red-500 hover:bg-red-950/10"
             >
-              <ChevronLeft className="w-6 h-6" />
+              <ChevronLeft className="w-5 h-5 text-red-900" />
             </Button>
             <Button 
               size="icon" 
               variant="outline"
               disabled={actionMutation.isPending || session.isGameOver}
               onClick={() => actionMutation.mutate({ type: "move", direction: "backward" })}
-              className="w-10 h-10 border-white/10 hover:bg-white/5"
+              className="w-12 h-12 rounded-none border-red-900/20 hover:border-red-500 hover:bg-red-950/10"
             >
-              <ChevronDown className="w-6 h-6" />
+              <ChevronDown className="w-5 h-5 text-red-900" />
             </Button>
             <Button 
               size="icon" 
               variant="outline"
               disabled={actionMutation.isPending || session.isGameOver}
               onClick={() => actionMutation.mutate({ type: "move", direction: "right" })}
-              className="w-10 h-10 border-white/10 hover:bg-white/5"
+              className="w-12 h-12 rounded-none border-red-900/20 hover:border-red-500 hover:bg-red-950/10"
             >
-              <ChevronRight className="w-6 h-6" />
+              <ChevronRight className="w-5 h-5 text-red-900" />
             </Button>
           </div>
+        </div>
 
-          {/* Action Log */}
-          <div className="space-y-2 border-l border-white/10 pl-8 h-24 overflow-hidden">
-            <div className="text-[10px] font-mono uppercase text-gray-600 mb-2">Neural Echoes</div>
-            {eventLog.slice(1).map((log, i) => (
-              <div key={i} className="text-[10px] font-mono text-gray-500 opacity-50 truncate">
-                &gt; {log}
-              </div>
+        {/* Narrative Flow */}
+        <div className="col-span-8 p-8 overflow-hidden bg-gradient-to-r from-transparent to-red-950/5">
+          <div className="text-[10px] font-black uppercase tracking-[0.4em] text-red-950 mb-4 border-b border-red-950/20 pb-2">Historic Resonance Log</div>
+          <div className="space-y-3 h-32 overflow-y-auto pr-4 scrollbar-hide">
+            {eventLog.map((log, i) => (
+              <motion.div 
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1 - i * 0.2, x: 0 }}
+                key={i} 
+                className="text-[11px] font-mono text-red-300 leading-relaxed"
+              >
+                <span className="text-red-900 mr-3">[{824 - i}]</span> {log}
+              </motion.div>
             ))}
           </div>
         </div>
       </div>
 
-      {/* Game Over Screen */}
+      {/* Death Sequence */}
       <AnimatePresence>
         {session.isGameOver && (
           <motion.div 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="absolute inset-0 bg-black z-[100] flex flex-col items-center justify-center p-8 text-center"
+            className="absolute inset-0 bg-red-950 z-[200] flex flex-col items-center justify-center p-8 text-center"
           >
             <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
+              initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: 0.5 }}
-              className="space-y-8"
+              transition={{ delay: 0.3 }}
+              className="space-y-12 max-w-lg"
             >
-              <Ghost className="w-24 h-24 text-red-900 mx-auto" />
-              <h2 className="text-6xl font-display font-black text-white tracking-tighter">YOU DIED</h2>
-              <p className="font-mono text-gray-500">Your echo has been lost to the forest.</p>
+              <h2 className="text-8xl font-display font-black text-black tracking-tighter drop-shadow-[0_0_20px_rgba(0,0,0,0.8)]">ERASED</h2>
+              <div className="h-0.5 w-full bg-black/20" />
+              <p className="font-mono text-black text-sm uppercase tracking-[0.3em] font-black">Memory of 824 AD terminated</p>
               <Button 
                 onClick={() => startMutation.mutate()}
-                className="bg-white text-black hover:bg-gray-200 px-12 py-6 text-xl uppercase font-display"
+                className="bg-black text-red-700 hover:bg-red-950 hover:text-red-100 rounded-none h-20 w-full text-2xl uppercase font-display border border-red-900/30 transition-all duration-700"
               >
-                Try Again
+                RE-SYNCHRONIZE
               </Button>
             </motion.div>
           </motion.div>

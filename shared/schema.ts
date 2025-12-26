@@ -20,10 +20,11 @@ export const gameSessions = pgTable("game_sessions", {
   id: serial("id").primaryKey(),
   status: text("status").notNull().default("in_progress"), // in_progress, game_over, escaped
   health: integer("health").notNull().default(100),
-  location: text("location").notNull().default("abandoned_house"),
+  location: text("location").notNull().default("gate_of_echoes"),
   inventory: text("inventory").array().notNull().default([]),
   isGameOver: boolean("is_game_over").notNull().default(false),
   lastClue: text("last_clue").notNull().default(""),
+  storyType: text("story_type").notNull().default("ancient_giants"),
   // Movement tracking
   posX: integer("pos_x").notNull().default(0),
   posY: integer("pos_y").notNull().default(0),

@@ -4,6 +4,27 @@ import { storage } from "./storage";
 import { api } from "@shared/routes";
 import { z } from "zod";
 
+const LORE_SESSIONS = {
+  ancient_giants: {
+    start: "824 AD. The Great Northern Famine. You find yourself at the foot of the Jötunn's Rib, a mountain range whispered to be the skeleton of a giant slain by a forgotten god. The wind howls with the voices of 1200 years of suffering.",
+    events: [
+      "The ground shakes. Not an earthquake, but a footfall. A shadow taller than the clouds passes over.",
+      "You find a massive stone axe embedded in a tree. The handle is made of an unknown, cold bone.",
+      "A rhythmic thumping echoes from the earth. The giants are waking.",
+      "You see a footprint the size of a cottage. It is fresh. Steam rises from the mud."
+    ]
+  },
+  forgotten_ritual: {
+    start: "824 AD. The Siege of the Silent Abbey. You wake up in the catacombs beneath the ruins. The air is thick with the smell of old incense and dried blood.",
+    events: [
+      "The whispers in the walls aren't Latin. They are something much older.",
+      "A monk's ghost points a boney finger towards a locked iron door.",
+      "The candles flicker green. A shadow detaches itself from the wall.",
+      "You find a manuscript detailing the sacrifice of the twelve elders."
+    ]
+  }
+};
+
 export async function registerRoutes(
   httpServer: Server,
   app: Express
@@ -29,15 +50,20 @@ export async function registerRoutes(
   });
 
   app.post(api.game.start.path, async (req, res) => {
+    const storyKeys = Object.keys(LORE_SESSIONS);
+    const selectedStory = storyKeys[Math.floor(Math.random() * storyKeys.length)] as keyof typeof LORE_SESSIONS;
+    const storyData = LORE_SESSIONS[selectedStory];
+    
     const session = await storage.createGameSession({
       health: 100,
-      location: "abandoned_house",
+      location: "entrance",
       inventory: [],
       isGameOver: false,
-      lastClue: "You are in the entrance of an abandoned house. It smells of rot.",
+      lastClue: storyData.start,
       posX: 0,
       posY: 0,
-      facing: "north"
+      facing: "north",
+      storyType: selectedStory
     });
     res.status(201).json(session);
   });
@@ -50,6 +76,7 @@ export async function registerRoutes(
         return res.status(404).json({ message: "Session not found" });
       }
 
+      const storyData = LORE_SESSIONS[session.storyType as keyof typeof LORE_SESSIONS] || LORE_SESSIONS.ancient_giants;
       let event = "";
       let horrorTriggered = false;
       let updates: Partial<typeof session> = {};
@@ -57,42 +84,42 @@ export async function registerRoutes(
       if (input.type === 'move') {
         let { posX, posY } = session;
         switch (input.direction) {
-          case 'forward': posY += 1; event = "You step forward into the darkness."; break;
-          case 'backward': posY -= 1; event = "You retreat cautiously."; break;
-          case 'left': posX -= 1; event = "You move to the left, floorboards creaking."; break;
-          case 'right': posX += 1; event = "You move to the right, feeling the wall."; break;
+          case 'forward': posY += 1; break;
+          case 'backward': posY -= 1; break;
+          case 'left': posX -= 1; break;
+          case 'right': posX += 1; break;
         }
         updates.posX = posX;
         updates.posY = posY;
         
-        // Random encounter check
-        if (Math.random() > 0.85) {
+        event = storyData.events[Math.floor(Math.random() * storyData.events.length)];
+        
+        if (Math.random() > 0.8) {
           horrorTriggered = true;
-          event += " A cold breeze passes through you. Something is here.";
+          event = "A giant's roar echoes across the valley! " + event;
         }
       } else {
         switch (input.type) {
           case 'explore':
-            event = "You find an old rusty knife and some canned food among the bones.";
-            updates.inventory = [...session.inventory, "rusty knife", "canned food"];
+            event = "You search the area and find an ancient relic from the 9th century.";
+            updates.inventory = [...session.inventory, "Ancient Relic"];
             break;
           case 'pick':
-            event = "You picked up some wood for crafting.";
-            updates.inventory = [...session.inventory, "wood"];
+            event = "You salvage some obsidian shards.";
+            updates.inventory = [...session.inventory, "Obsidian Shard"];
             break;
           case 'hide':
-            event = "You hide in a dark corner. You hear heavy breathing...";
+            event = "You crouch in the tall grass. A giant foot crushes a nearby tree. You hold your breath.";
             horrorTriggered = true;
             break;
           case 'run':
-            if (Math.random() > 0.6) {
-              event = "The creature caught you! It tears you apart...";
+            if (Math.random() > 0.5) {
+              event = "A giant's hand reaches down from the fog and crushes you instantly.";
               updates.isGameOver = true;
               updates.health = 0;
             } else {
-              event = "You managed to escape to another room!";
-              updates.posX = Math.floor(Math.random() * 5);
-              updates.posY = Math.floor(Math.random() * 5);
+              event = "You dash through the giant's legs into a narrow cave.";
+              updates.location = "cavern";
             }
             break;
         }
