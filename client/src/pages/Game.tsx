@@ -5,6 +5,7 @@ import {
   Activity, Ghost, Skull, ShieldAlert, Package, 
   Eye, Move, LogOut, RefreshCcw, Zap
 } from "lucide-react";
+import { Link } from "wouter";
 import { useMutation } from "@tanstack/react-query";
 import { api } from "@shared/routes";
 import { apiRequest } from "@/lib/queryClient";
