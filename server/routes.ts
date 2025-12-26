@@ -30,14 +30,14 @@ export async function registerRoutes(
 
   app.post(api.game.start.path, async (req, res) => {
     const session = await storage.createGameSession({
-      status: "in_progress",
       health: 100,
       location: "abandoned_house",
       inventory: [],
       isGameOver: false,
-      lastClue: "You wake up in an old abandoned house. It's quiet, except for the cawing of crows outside. Horror bones and dead bodies lie scattered across the floor.",
-      horrorTriggered: false,
-      visualEffect: "fog",
+      lastClue: "You are in the entrance of an abandoned house. It smells of rot.",
+      posX: 0,
+      posY: 0,
+      facing: "north"
     });
     res.status(201).json(session);
   });
@@ -50,50 +50,56 @@ export async function registerRoutes(
         return res.status(404).json({ message: "Session not found" });
       }
 
-      if (session.isGameOver) {
-        return res.json({ session, message: "Game Over. You must start again.", horrorTriggered: false });
-      }
-
-      let message = "";
+      let event = "";
       let horrorTriggered = false;
       let updates: Partial<typeof session> = {};
 
-      switch (input.type) {
-        case 'explore':
-          message = "You find an old rusty knife and some canned food among the skeletal remains.";
-          updates.inventory = [...session.inventory, "rusty knife", "canned food"];
-          updates.lastClue = message;
-          break;
-        case 'pick_up':
-          message = "You picked up a heavy piece of wood. You could craft a weapon with this.";
-          updates.inventory = [...session.inventory, "heavy wood"];
-          updates.lastClue = message;
-          break;
-        case 'hide':
-          message = "You hide under the bed, your heart pounding. You hear a girl's high-pitched giggling and dragging footsteps...";
+      if (input.type === 'move') {
+        let { posX, posY } = session;
+        switch (input.direction) {
+          case 'forward': posY += 1; event = "You step forward into the darkness."; break;
+          case 'backward': posY -= 1; event = "You retreat cautiously."; break;
+          case 'left': posX -= 1; event = "You move to the left, floorboards creaking."; break;
+          case 'right': posX += 1; event = "You move to the right, feeling the wall."; break;
+        }
+        updates.posX = posX;
+        updates.posY = posY;
+        
+        // Random encounter check
+        if (Math.random() > 0.85) {
           horrorTriggered = true;
-          updates.horrorTriggered = true;
-          updates.lastClue = message;
-          break;
-        case 'run':
-          if (Math.random() > 0.6) {
-            message = "The creature caught you! It tears you apart in a spray of blood. GAME OVER.";
-            updates.isGameOver = true;
-            updates.health = 0;
-            updates.status = "game_over";
-            updates.visualEffect = "blood";
-            updates.lastClue = message;
-          } else {
-            message = "You burst through the door and run into the dark forest! You managed to escape the house... for now.";
-            updates.location = "forest";
-            updates.lastClue = message;
-            updates.visualEffect = "fog";
-          }
-          break;
+          event += " A cold breeze passes through you. Something is here.";
+        }
+      } else {
+        switch (input.type) {
+          case 'explore':
+            event = "You find an old rusty knife and some canned food among the bones.";
+            updates.inventory = [...session.inventory, "rusty knife", "canned food"];
+            break;
+          case 'pick':
+            event = "You picked up some wood for crafting.";
+            updates.inventory = [...session.inventory, "wood"];
+            break;
+          case 'hide':
+            event = "You hide in a dark corner. You hear heavy breathing...";
+            horrorTriggered = true;
+            break;
+          case 'run':
+            if (Math.random() > 0.6) {
+              event = "The creature caught you! It tears you apart...";
+              updates.isGameOver = true;
+              updates.health = 0;
+            } else {
+              event = "You managed to escape to another room!";
+              updates.posX = Math.floor(Math.random() * 5);
+              updates.posY = Math.floor(Math.random() * 5);
+            }
+            break;
+        }
       }
 
       const updatedSession = await storage.updateGameSession(session.id, updates);
-      res.json({ session: updatedSession, message, horrorTriggered });
+      res.json({ session: updatedSession, event, horrorTriggered });
     } catch (err) {
       if (err instanceof z.ZodError) {
         return res.status(400).json({ message: err.errors[0].message });

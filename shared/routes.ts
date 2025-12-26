@@ -43,7 +43,8 @@ export const api = {
       path: '/api/game/action',
       input: z.object({
         sessionId: z.number(),
-        type: z.enum(["explore", "hide", "pick", "run"]),
+        type: z.enum(["explore", "hide", "pick", "run", "move"]),
+        direction: z.enum(["forward", "backward", "left", "right"]).optional(),
         target: z.string().optional(),
       }),
       responses: {

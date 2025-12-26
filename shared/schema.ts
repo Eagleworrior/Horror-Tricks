@@ -24,6 +24,10 @@ export const gameSessions = pgTable("game_sessions", {
   inventory: text("inventory").array().notNull().default([]),
   isGameOver: boolean("is_game_over").notNull().default(false),
   lastClue: text("last_clue").notNull().default(""),
+  // Movement tracking
+  posX: integer("pos_x").notNull().default(0),
+  posY: integer("pos_y").notNull().default(0),
+  facing: text("facing").notNull().default("north"),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
@@ -37,7 +41,8 @@ export type InsertGameSession = z.infer<typeof insertGameSessionSchema>;
 
 export type GameActionRequest = {
   sessionId: number;
-  type: "explore" | "hide" | "pick" | "run";
+  type: "explore" | "hide" | "pick" | "run" | "move";
+  direction?: "forward" | "backward" | "left" | "right";
   target?: string;
 };
 
