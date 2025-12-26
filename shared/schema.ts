@@ -22,6 +22,8 @@ export const gameSessions = pgTable("game_sessions", {
   health: integer("health").notNull().default(100),
   location: text("location").notNull().default("abandoned_house"),
   inventory: text("inventory").array().notNull().default([]),
+  isGameOver: boolean("is_game_over").notNull().default(false),
+  lastClue: text("last_clue").notNull().default(""),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
@@ -34,13 +36,13 @@ export type GameSession = typeof gameSessions.$inferSelect;
 export type InsertGameSession = z.infer<typeof insertGameSessionSchema>;
 
 export type GameActionRequest = {
-  action: "explore" | "hide" | "pick_up" | "run";
+  sessionId: number;
+  type: "explore" | "hide" | "pick" | "run";
   target?: string;
 };
 
 export type GameStateResponse = {
   session: GameSession;
-  message: string;
-  visualEffect?: "blood" | "glitch" | "fog";
-  availableActions: string[];
+  event: string;
+  horrorTriggered: boolean;
 };

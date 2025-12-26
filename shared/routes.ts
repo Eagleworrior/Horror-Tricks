@@ -40,13 +40,18 @@ export const api = {
     },
     action: {
       method: 'POST' as const,
-      path: '/api/game/:id/action',
+      path: '/api/game/action',
       input: z.object({
-        action: z.enum(["explore", "hide", "pick_up", "run"]),
+        sessionId: z.number(),
+        type: z.enum(["explore", "hide", "pick", "run"]),
         target: z.string().optional(),
       }),
       responses: {
-        200: z.any(), // GameStateResponse
+        200: z.object({
+          session: z.custom<typeof gameSessions.$inferSelect>(),
+          event: z.string(),
+          horrorTriggered: z.boolean(),
+        }),
         404: errorSchemas.notFound,
       },
     },
