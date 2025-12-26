@@ -130,9 +130,15 @@ export default function Game() {
         )}
       </AnimatePresence>
 
-      {/* HUD */}
+      {/* Top HUD */}
       <div className="p-6 border-b border-red-950/30 flex justify-between items-center bg-black/90 backdrop-blur-md z-40 relative">
-        <div className="flex items-center gap-8">
+        <div className="flex items-center gap-4">
+          <Link href="/">
+            <Button variant="ghost" size="sm" className="text-red-900 hover:text-red-500 gap-2 uppercase font-mono text-[10px] tracking-widest p-0 px-2 h-8">
+              <ChevronLeft className="w-3 h-3" /> Back to Ritual
+            </Button>
+          </Link>
+          <div className="h-4 w-[1px] bg-red-950/20" />
           <div className="space-y-2">
             <div className="flex items-center gap-2 text-red-800">
               <Zap className="w-3 h-3 fill-current" />
@@ -152,19 +158,46 @@ export default function Game() {
           <div className="text-xs font-display font-black tracking-[0.2em] text-red-100 uppercase">{session.storyType?.replace('_', ' ')}</div>
         </div>
 
-        <Button 
-          variant="ghost" 
-          size="icon" 
-          onClick={() => setSession(null)}
-          className="text-red-900 hover:text-red-500 hover:bg-transparent transition-colors"
-        >
-          <LogOut className="w-4 h-4" />
-        </Button>
+        <div className="flex gap-4">
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            onClick={() => setSession(null)}
+            className="text-red-900 hover:text-red-500 hover:bg-transparent transition-colors"
+          >
+            <LogOut className="w-4 h-4" />
+          </Button>
+        </div>
       </div>
 
       {/* Environment View */}
       <div className="flex-1 relative bg-[#050000] flex items-center justify-center overflow-hidden">
-        {/* Procedural Visual Noise */}
+        {/* Player Representation (Real Human Being) */}
+        <motion.div 
+          className="absolute z-30 pointer-events-none"
+          animate={{ 
+            y: [0, -5, 0],
+            scale: [1, 1.02, 1]
+          }}
+          transition={{ repeat: Infinity, duration: 4 }}
+        >
+          <div className="relative group">
+            <div className="absolute -inset-4 bg-red-900/10 blur-2xl group-hover:bg-red-900/20 transition-all" />
+            <div className="w-16 h-32 md:w-24 md:h-48 border border-red-950/20 bg-black/40 backdrop-blur-sm relative overflow-hidden flex flex-col">
+              {/* Head */}
+              <div className="h-1/4 w-full flex justify-center items-center pt-2">
+                <div className="w-6 h-6 rounded-full border border-red-900/30 bg-black/60 shadow-[inset_0_0_10px_rgba(185,28,28,0.2)]" />
+              </div>
+              {/* Torso */}
+              <div className="flex-1 w-full border-t border-red-900/10 p-2">
+                 <div className="w-full h-full bg-gradient-to-b from-red-950/20 to-black/80" />
+              </div>
+              {/* Scanline overlay on player */}
+              <div className="absolute inset-0 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.2)_50%)] bg-[length:100%_4px] opacity-20" />
+            </div>
+            <div className="mt-4 text-[8px] font-black text-red-900 uppercase tracking-[0.4em] text-center bg-black/40 px-2">Player-01</div>
+          </div>
+        </motion.div>
         <div className="absolute inset-0 opacity-20 pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
         
         {/* Dynamic Shadow World */}
