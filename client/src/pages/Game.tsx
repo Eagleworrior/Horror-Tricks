@@ -172,19 +172,35 @@ export default function Game() {
       </div>
 
       {/* Environment View */}
-      <div className="flex-1 relative bg-[#050000] flex items-center justify-center overflow-hidden">
+      <div className="flex-1 relative bg-[#050000] flex items-center justify-center overflow-hidden [perspective:1000px]">
+        {/* Ground Plane (3D-ish) */}
+        <div 
+          className="absolute inset-x-0 bottom-0 h-1/2 bg-red-950/5 border-t border-red-900/10 origin-bottom [transform:rotateX(60deg)]"
+          style={{ 
+            backgroundPosition: `${-session.posX * 20}px ${-session.posY * 20}px`,
+            backgroundImage: `radial-gradient(circle, rgba(153, 27, 27, 0.1) 1px, transparent 1px)`,
+            backgroundSize: '40px 40px'
+          }}
+        />
+
         {/* Player Representation (Real Human Being) */}
         <motion.div 
           className="absolute z-30 pointer-events-none"
           animate={{ 
             y: [0, -5, 0],
-            scale: [1, 1.02, 1]
+            scale: [1, 1.02, 1],
+            x: session.posX * 5, // Subtle lateral shift based on pos
+            z: session.posY * 5, // Subtle depth shift based on pos
           }}
           transition={{ repeat: Infinity, duration: 4 }}
         >
-          <div className="relative group">
+          <motion.div 
+            className="relative group"
+            animate={{ rotateY: session.posX * 2 }} // Rotate slightly when moving sides
+            transition={{ type: "spring", stiffness: 100 }}
+          >
             <div className="absolute -inset-4 bg-red-900/10 blur-2xl group-hover:bg-red-900/20 transition-all" />
-            <div className="w-16 h-32 md:w-24 md:h-48 border border-red-950/20 bg-black/40 backdrop-blur-sm relative overflow-hidden flex flex-col">
+            <div className="w-16 h-32 md:w-24 md:h-48 border border-red-950/20 bg-black/40 backdrop-blur-sm relative overflow-hidden flex flex-col [transform-style:preserve-3d] [transform:rotateY(0deg)_rotateX(5deg)] shadow-2xl">
               {/* Head */}
               <div className="h-1/4 w-full flex justify-center items-center pt-2">
                 <div className="w-6 h-6 rounded-full border border-red-900/30 bg-black/60 shadow-[inset_0_0_10px_rgba(185,28,28,0.2)]" />
@@ -193,11 +209,14 @@ export default function Game() {
               <div className="flex-1 w-full border-t border-red-900/10 p-2">
                  <div className="w-full h-full bg-gradient-to-b from-red-950/20 to-black/80" />
               </div>
+              {/* Side Panels (3D Effect) */}
+              <div className="absolute top-0 -left-[1px] w-[1px] h-full bg-red-900/20 [transform:rotateY(-90deg)]" />
+              <div className="absolute top-0 -right-[1px] w-[1px] h-full bg-red-900/20 [transform:rotateY(90deg)]" />
               {/* Scanline overlay on player */}
               <div className="absolute inset-0 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.2)_50%)] bg-[length:100%_4px] opacity-20" />
             </div>
-            <div className="mt-4 text-[8px] font-black text-red-900 uppercase tracking-[0.4em] text-center bg-black/40 px-2">Player-01</div>
-          </div>
+            <div className="mt-4 text-[8px] font-black text-red-900 uppercase tracking-[0.4em] text-center bg-black/40 px-2">Sovereign-Soul</div>
+          </motion.div>
         </motion.div>
         <div className="absolute inset-0 opacity-20 pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
         
