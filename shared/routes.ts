@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { insertSubscriberSchema, subscribers } from './schema';
+import { insertSubscriberSchema, subscribers, gameSessions } from './schema';
 
 export const errorSchemas = {
   validation: z.object({
@@ -27,6 +27,32 @@ export const api = {
         201: z.custom<typeof subscribers.$inferSelect>(),
         400: errorSchemas.validation,
         409: errorSchemas.conflict,
+      },
+    },
+  },
+  game: {
+    start: {
+      method: 'POST' as const,
+      path: '/api/game/start',
+      responses: {
+        201: z.custom<typeof gameSessions.$inferSelect>(),
+      },
+    },
+    action: {
+      method: 'POST' as const,
+      path: '/api/game/action',
+      input: z.object({
+        sessionId: z.number(),
+        type: z.enum(['explore', 'pick', 'run', 'hide', 'craft']),
+        target: z.string().optional(),
+      }),
+      responses: {
+        200: z.object({
+          session: z.custom<typeof gameSessions.$inferSelect>(),
+          event: z.string(),
+          horrorTriggered: z.boolean(),
+        }),
+        404: errorSchemas.notFound,
       },
     },
   },
