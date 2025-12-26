@@ -15,14 +15,13 @@ export const insertSubscriberSchema = createInsertSchema(subscribers).pick({
 export type Subscriber = typeof subscribers.$inferSelect;
 export type InsertSubscriber = z.infer<typeof insertSubscriberSchema>;
 
-// Game state and progression
+// Game Schema
 export const gameSessions = pgTable("game_sessions", {
   id: serial("id").primaryKey(),
+  status: text("status").notNull().default("in_progress"), // in_progress, game_over, escaped
   health: integer("health").notNull().default(100),
   location: text("location").notNull().default("abandoned_house"),
   inventory: text("inventory").array().notNull().default([]),
-  isGameOver: boolean("is_game_over").notNull().default(false),
-  lastClue: text("last_clue"),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
@@ -33,3 +32,15 @@ export const insertGameSessionSchema = createInsertSchema(gameSessions).omit({
 
 export type GameSession = typeof gameSessions.$inferSelect;
 export type InsertGameSession = z.infer<typeof insertGameSessionSchema>;
+
+export type GameActionRequest = {
+  action: "explore" | "hide" | "pick_up" | "run";
+  target?: string;
+};
+
+export type GameStateResponse = {
+  session: GameSession;
+  message: string;
+  visualEffect?: "blood" | "glitch" | "fog";
+  availableActions: string[];
+};

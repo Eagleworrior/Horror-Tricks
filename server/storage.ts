@@ -10,8 +10,11 @@ import {
 import { eq } from "drizzle-orm";
 
 export interface IStorage {
+  // Subscribers
   createSubscriber(subscriber: InsertSubscriber): Promise<Subscriber>;
   getSubscriberByEmail(email: string): Promise<Subscriber | undefined>;
+  
+  // Game
   createGameSession(session: InsertGameSession): Promise<GameSession>;
   getGameSession(id: number): Promise<GameSession | undefined>;
   updateGameSession(id: number, updates: Partial<GameSession>): Promise<GameSession>;

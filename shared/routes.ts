@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { insertSubscriberSchema, subscribers, gameSessions } from './schema';
+import { insertSubscriberSchema, subscribers, insertGameSessionSchema, gameSessions } from './schema';
 
 export const errorSchemas = {
   validation: z.object({
@@ -40,18 +40,13 @@ export const api = {
     },
     action: {
       method: 'POST' as const,
-      path: '/api/game/action',
+      path: '/api/game/:id/action',
       input: z.object({
-        sessionId: z.number(),
-        type: z.enum(['explore', 'pick', 'run', 'hide', 'craft']),
+        action: z.enum(["explore", "hide", "pick_up", "run"]),
         target: z.string().optional(),
       }),
       responses: {
-        200: z.object({
-          session: z.custom<typeof gameSessions.$inferSelect>(),
-          event: z.string(),
-          horrorTriggered: z.boolean(),
-        }),
+        200: z.any(), // GameStateResponse
         404: errorSchemas.notFound,
       },
     },
