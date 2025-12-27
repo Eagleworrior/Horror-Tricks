@@ -27,8 +27,44 @@ import bioluminescentImg from "@assets/generated_images/animated_bioluminescent_
 import firImg from "@assets/generated_images/dense_dark_fir_forest_wallpaper.png";
 import willowImg from "@assets/generated_images/animated_swinging_weeping_willow_at_night.png";
 import palmImg from "@assets/generated_images/live_swinging_tropical_palm_beach.png";
+import breathingImg from "@assets/generated_images/animated_breathing_demonic_entity_in_dark_fog.png";
+import flickeringImg from "@assets/generated_images/live_flickering_haunted_hospital_hallway_ghost.png";
+import swayingImg from "@assets/generated_images/animated_swaying_cursed_scarecrow_at_midnight.png";
+import twitchingImg from "@assets/generated_images/live_twitching_possessed_porcelain_doll_attic.png";
 
 const wallpapers = [
+  { 
+    id: "breathing", 
+    title: "Abyssal Breath", 
+    src: breathingImg, 
+    description: "A breathing demonic entity in dark crimson fog.",
+    history: "In the depths of the void, this entity waits, its rhythmic breathing a warning to all who dare to look too long into the dark.",
+    isLive: true
+  },
+  { 
+    id: "flickering", 
+    title: "Transient Spirit", 
+    src: flickeringImg, 
+    description: "A flickering ghost in a haunted hospital hallway.",
+    history: "Saint Jude's halls are never truly empty. The spirit of Nurse Eleanor still walks her rounds, her presence manifesting only when the lights fail.",
+    isLive: true
+  },
+  { 
+    id: "swaying", 
+    title: "Storm Sentinel", 
+    src: swayingImg, 
+    description: "A cursed scarecrow swaying in a midnight storm.",
+    history: "The Blackwood fields have a guardian that moves only when the thunder rolls. They say its burlap skin was stitched from the dreams of the terrified.",
+    isLive: true
+  },
+  { 
+    id: "twitching", 
+    title: "Attic Malice", 
+    src: twitchingImg, 
+    description: "A twitching porcelain doll in a dusty attic.",
+    history: "Found in a sealed room, this doll's eyes are said to follow you even through digital screens. It has never been seen in the same position twice.",
+    isLive: true
+  },
   { 
     id: "willow", 
     title: "The Weeping Sway", 
@@ -50,147 +86,168 @@ const wallpapers = [
     title: "Enchanted Mists", 
     src: enchantedImg, 
     description: "An ethereal forest filled with glowing ancient trees.",
-    history: "Legend tells of a forest that only appears once every century, where time stands still and the trees whisper secrets of the old world."
+    history: "Legend tells of a forest that only appears once every century, where time stands still and the trees whisper secrets of the old world.",
+    isLive: true
   },
   { 
     id: "bioluminescent", 
     title: "Bioluminescent Night", 
     src: bioluminescentImg, 
     description: "A glowing forest at night with neon plants and fireflies.",
-    history: "Deep in the forgotten valley, the flora has evolved to emit its own light, creating a surreal landscape that guides those brave enough to enter."
+    history: "Deep in the forgotten valley, the flora has evolved to emit its own light, creating a surreal landscape that guides those brave enough to enter.",
+    isLive: true
   },
   { 
     id: "fir", 
     title: "Fir Shadows", 
     src: firImg, 
     description: "A dense dark fir forest under a heavy gray sky.",
-    history: "The Silent Firs are known for their absolute quiet; not a single bird sings, and travelers often feel they are being watched by the woods themselves."
+    history: "The Silent Firs are known for their absolute quiet; not a single bird sings, and travelers often feel they are being watched by the woods themselves.",
+    isLive: true
   },
   { 
     id: "mirror", 
     title: "Fractured Reflection", 
     src: mirrorImg, 
     description: "A distorted ghostly face in a cracked antique mirror.",
-    history: "Legend says this mirror belonged to a narcissistic noble who was cursed to see his soul's decay every time he looked at his reflection."
+    history: "Legend says this mirror belonged to a narcissistic noble who was cursed to see his soul's decay every time he looked at his reflection.",
+    isLive: true
   },
   { 
     id: "scarecrow", 
     title: "Cornfield Sentinel", 
     src: scarecrowImg, 
     description: "A menacing scarecrow with glowing red eyes.",
-    history: "Farmers refuse to enter the North Field after sunset. They say the scarecrow isn't stuffed with straw, but with the remains of those who trespassed."
+    history: "Farmers refuse to enter the North Field after sunset. They say the scarecrow isn't stuffed with straw, but with the remains of those who trespassed.",
+    isLive: true
   },
   { 
     id: "entity", 
     title: "Alleyway Stalker", 
     src: entityImg, 
     description: "A shadowy entity with unnaturally long limbs.",
-    history: "Urban legends in the city speak of the 'Thin Man' who only appears in rain-slicked alleys, waiting for those who walk alone at night."
+    history: "Urban legends in the city speak of the 'Thin Man' who only appears in rain-slicked alleys, waiting for those who walk alone at night.",
+    isLive: true
   },
   { 
     id: "possessed", 
     title: "The Corner Child", 
     src: possessedImg, 
     description: "A young girl standing at an impossible angle.",
-    history: "This image was captured by a security camera in a foster home that was later burned to the ground. No record of the girl exists in any file."
+    history: "This image was captured by a security camera in a foster home that was later burned to the ground. No record of the girl exists in any file.",
+    isLive: true
   },
   { 
     id: "ghost", 
     title: "The Attic Geist", 
     src: ghostImg, 
     description: "An animated translucent spirit in a dark attic.",
-    history: "Sightings of a child-like spirit in the East Wing have been documented since 1892. It is said the ghost is perpetually searching for a lost locket."
+    history: "Sightings of a child-like spirit in the East Wing have been documented since 1892. It is said the ghost is perpetually searching for a lost locket.",
+    isLive: true
   },
   { 
     id: "fruit", 
     title: "Citrus Splash", 
     src: fruitImg, 
     description: "Vibrant live wallpaper of tropical fruits in water.",
-    history: "Inspired by the lush orchards of the coast, where the harvest is said to be blessed by the morning dew."
+    history: "Inspired by the lush orchards of the coast, where the harvest is said to be blessed by the morning dew.",
+    isLive: true
   },
   { 
     id: "mansion", 
     title: "Haunted Mansion", 
     src: mansionImg, 
     description: "A crumbling Victorian estate at midnight.",
-    history: "The Blackwood Manor was abandoned in 1922 after the entire family vanished during a dinner party. Locals claim the clocks still chime at the exact moment of their disappearance."
+    history: "The Blackwood Manor was abandoned in 1922 after the entire family vanished during a dinner party. Locals claim the clocks still chime at the exact moment of their disappearance.",
+    isLive: true
   },
   { 
     id: "forest", 
     title: "Shadow Woods", 
     src: forestImg, 
     description: "A misty pine forest with an unsettling presence.",
-    history: "Ancient folklore speaks of the 'Whispering Pines' where the trees themselves are said to trap the souls of lost travelers, using their voices to lure others deeper into the dark."
+    history: "Ancient folklore speaks of the 'Whispering Pines' where the trees themselves are said to trap the souls of lost travelers, using their voices to lure others deeper into the dark.",
+    isLive: true
   },
   { 
     id: "hospital", 
     title: "Liminal Hallway", 
     src: hospitalImg, 
     description: "The flickering silence of a deserted ward.",
-    history: "Saint Jude's Sanatorium was closed forcibly in 1974 following reports of experiments that defied the laws of nature. The lights in the east wing have never been truly turned off."
+    history: "Saint Jude's Sanatorium was closed forcibly in 1974 following reports of experiments that defied the laws of nature. The lights in the east wing have never been truly turned off.",
+    isLive: true
   },
   { 
     id: "ritual", 
     title: "Cursed Altar", 
     src: ritualImg, 
     description: "Ancient stone and glowing runes of the occult.",
-    history: "Discovered beneath a remote village, this altar predates recorded history. The runes hum with a frequency that causes intense nausea in any living thing that approaches."
+    history: "Discovered beneath a remote village, this altar predates recorded history. The runes hum with a frequency that causes intense nausea in any living thing that approaches.",
+    isLive: true
   },
   { 
     id: "ocean", 
     title: "Serene Waves", 
     src: oceanImg, 
     description: "Calm turquoise waters under a golden sunset.",
-    history: "The 'Golden Coast' is beautiful but deadly. Legends say the calm waters hide a massive graveyard of ships that were lured to their doom by phantom lights."
+    history: "The 'Golden Coast' is beautiful but deadly. Legends say the calm waters hide a massive graveyard of ships that were lured to their doom by phantom lights.",
+    isLive: true
   },
   { 
     id: "cyberpunk", 
     title: "Neon Skyline", 
     src: cyberpunkImg, 
     description: "A futuristic city glowing in electric hues.",
-    history: "Neo-Kyoto, year 2099. Beneath the neon glow lies the 'Glow-District', a place where digital ghosts reside in the city's abandoned servers, occasionally manifesting in the real world."
+    history: "Neo-Kyoto, year 2099. Beneath the neon glow lies the 'Glow-District', a place where digital ghosts reside in the city's abandoned servers, occasionally manifesting in the real world.",
+    isLive: true
   },
   { 
     id: "mountain", 
     title: "Alpine Lake", 
     src: mountainImg, 
     description: "Majestic snow peaks reflected in clear waters.",
-    history: "The 'Mirror Peak' is said to show you not your reflection, but your greatest fear. Climbers have often been found frozen in place, staring into the depths of the lake."
+    history: "The 'Mirror Peak' is said to show you not your reflection, but your greatest fear. Climbers have often been found frozen in place, staring into the depths of the lake.",
+    isLive: true
   },
   { 
     id: "abstract", 
     title: "Liquid Gold", 
     src: abstractImg, 
     description: "Flowing 3D loops of wealth and luxury.",
-    history: "Known as 'Midas' Tears', this substance was once thought to be a blessing but proved to be a curse, turning everything it touched into cold, lifeless metal."
+    history: "Known as 'Midas' Tears', this substance was once thought to be a blessing but proved to be a curse, turning everything it touched into cold, lifeless metal.",
+    isLive: true
   },
   { 
     id: "demon", 
     title: "The Lurker", 
     src: demonImg, 
     description: "A demonic presence in the basement shadows.",
-    history: "The 'Basement Dweller' has been reported in over 50 different houses across the tri-state area. It only appears in the corner of your eye, retreating when looked at directly."
+    history: "The 'Basement Dweller' has been reported in over 50 different houses across the tri-state area. It only appears in the corner of your eye, retreating when looked at directly.",
+    isLive: true
   },
   { 
     id: "doll", 
     title: "Cracked Porcelain", 
     src: dollImg, 
     description: "A cursed doll with a haunting gaze.",
-    history: "This doll was found in the ruins of an orphanage. It's said that if you hear a child's laughter while holding it, you should never let go, or it will follow you home."
+    history: "This doll was found in the ruins of an orphanage. It's said that if you hear a child's laughter while holding it, you should never let go, or it will follow you home.",
+    isLive: true
   },
   { 
     id: "bridge", 
     title: "The White Lady", 
     src: bridgeImg, 
     description: "A ghostly figure on a misty bridge.",
-    history: "The legend of the 'Lady of the Lake' tells of a woman who waits on this bridge for a lover who never returned from the war. She offers a cold embrace to anyone who crosses after midnight."
+    history: "The legend of the 'Lady of the Lake' tells of a woman who waits on this bridge for a lover who never returned from the war. She offers a cold embrace to anyone who crosses after midnight.",
+    isLive: true
   },
   { 
     id: "beast", 
     title: "Abyssal Terror", 
     src: beastImg, 
     description: "A Lovecraftian monster from the deep.",
-    history: "Ancient sailors called it 'The Maw'. It's said to be older than the mountains, sleeping in the deepest trench of the ocean, waiting for the stars to align."
+    history: "Ancient sailors called it 'The Maw'. It's said to be older than the mountains, sleeping in the deepest trench of the ocean, waiting for the stars to align.",
+    isLive: true
   }
 ];
 
