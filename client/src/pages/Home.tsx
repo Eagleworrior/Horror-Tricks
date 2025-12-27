@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, Eye, Ghost, Hammer, Brain, Activity, Mic, Map, ShieldAlert, Skull, Trees, Users, Play, Milestone, BarChart } from "lucide-react";
+import { ArrowDown, Eye, Ghost, Hammer, Brain, Activity, Mic, Map, ShieldAlert, Skull, Trees, Users, Play, Milestone, BarChart, ImageIcon } from "lucide-react";
 import { Link } from "wouter";
 import { Section, revealVariants, staggerContainer } from "@/components/Section";
 import { GlitchText } from "@/components/GlitchText";
@@ -24,6 +24,11 @@ export default function Home() {
           Forest of <span className="text-red-500">Echoes</span>
         </div>
         <div className="flex gap-4">
+          <Link href="/wallpapers">
+            <button className="px-4 py-2 border border-red-900/50 text-red-500 font-mono text-xs uppercase hover:bg-red-950/20 transition-colors flex items-center gap-2">
+              <ImageIcon className="w-3 h-3" /> Wallpapers
+            </button>
+          </Link>
           <Link href="/game">
             <button className="px-4 py-2 bg-red-600 text-white font-mono text-xs uppercase hover:bg-red-700 transition-colors">
               Play Demo
