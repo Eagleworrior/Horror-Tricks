@@ -22,8 +22,32 @@ import mirrorImg from "@assets/generated_images/haunted_mirror_with_ghostly_face
 import scarecrowImg from "@assets/generated_images/cursed_scarecrow_in_cornfield.png";
 import entityImg from "@assets/generated_images/shadowy_entity_in_urban_alleyway.png";
 import possessedImg from "@assets/generated_images/possessed_girl_in_bedroom_corner.png";
+import enchantedImg from "@assets/generated_images/enchanted_misty_forest_wallpaper.png";
+import bioluminescentImg from "@assets/generated_images/animated_bioluminescent_forest_night.png";
+import firImg from "@assets/generated_images/dense_dark_fir_forest_wallpaper.png";
 
 const wallpapers = [
+  { 
+    id: "enchanted", 
+    title: "Enchanted Mists", 
+    src: enchantedImg, 
+    description: "An ethereal forest filled with glowing ancient trees.",
+    history: "Legend tells of a forest that only appears once every century, where time stands still and the trees whisper secrets of the old world."
+  },
+  { 
+    id: "bioluminescent", 
+    title: "Bioluminescent Night", 
+    src: bioluminescentImg, 
+    description: "A glowing forest at night with neon plants and fireflies.",
+    history: "Deep in the forgotten valley, the flora has evolved to emit its own light, creating a surreal landscape that guides those brave enough to enter."
+  },
+  { 
+    id: "fir", 
+    title: "Fir Shadows", 
+    src: firImg, 
+    description: "A dense dark fir forest under a heavy gray sky.",
+    history: "The Silent Firs are known for their absolute quiet; not a single bird sings, and travelers often feel they are being watched by the woods themselves."
+  },
   { 
     id: "mirror", 
     title: "Fractured Reflection", 
