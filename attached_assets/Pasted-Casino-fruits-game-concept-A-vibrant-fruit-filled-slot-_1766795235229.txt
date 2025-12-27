@@ -1,0 +1,138 @@
+Casino fruits game concept
+A vibrant, fruit-filled slot experience that feels lush, alive, and celebratory—built for visual delight, crisp mechanics, and clear boundaries. Below is a complete concept you can hand to design, product, and engineering, with an emphasis on fair play, transparency, and user well‑being.
+
+Core gameplay mechanics
+Spin action: A single tap triggers a fast, juicy spin; fruits cascade with inertia and snap into place with subtle elastic easing.
+
+Reels and symbols: 5 reels × 3 rows as the baseline; a wide catalog of fruit symbols arranged by rarity and value tiers.
+
+Winning lines: 10–25 paylines configurable; diagonal and zig‑zag patterns unlockable in advanced modes.
+
+Combos and features:
+
+Match 3+: Wins escalate with symbol rarity and line position.
+
+Payout
+=
+Bet
+⋅
+Multiplier(symbol)
+⋅
+LineMultiplier
+Near‑miss grace: When three match but a fourth fails on the last reel, grant a free spin or nudge.
+
+Juicy splash: When a win lands, trigger an immersive fruit burst effect tied to the winning symbols.
+
+Volatility & RTP: Configurable volatility; publish the theoretical RTP and keep it consistent across sessions.
+
+RTP
+=
+∑
+Expected Payouts
+∑
+Total Bets
+Fruit catalog and rarity tiers
+Common fruits: Apple, Banana, Orange, Grapes, Watermelon — frequent hits, lower multipliers.
+
+Uncommon fruits: Pineapple, Mango, Kiwi, Peach, Pear — moderate multipliers, medium frequency.
+
+Rare fruits: Dragonfruit, Pomegranate, Passionfruit, Lychee, Rambutan — higher multipliers, lower frequency.
+
+Epic fruits: Durian, Starfruit, Longan, Mangosteen, Blackberry — jackpot‑adjacent, ultra‑low frequency.
+
+Wilds & scatters:
+
+Wild: Golden Citrus substitutes any fruit on a payline.
+
+Scatter: Prismatic Berry triggers free spin rounds or bonus games independent of paylines.
+
+Tip: Include regionally beloved fruits to amplify cultural resonance. Curate sets for Kenya, East Africa, and global audiences, rotating seasonal “harvest” events to refresh the catalog.
+
+Visual and audio design
+Art direction: Ultra‑graphic, high‑contrast fruits with micro‑textures (condensation, light bloom, translucent pulp) and clean rim‑lights for depth.
+
+UI typography: Bold, playful display type for headlines; geometric sans for numbers; subtle shadow for legibility on saturated backgrounds.
+
+Color language:
+
+Base: Deep midnight indigo to let colors pop.
+
+Win states: Electric lime, neon magenta, warm tangerine for splash effects.
+
+Lose states: Muted blues with quick fade; never punishing or harsh.
+
+Animation system:
+
+Spin: 600–900 ms, easing out, slight overshoot.
+
+Win splash: Particle bursts in fruit colors; layered splat shaders; reflective highlights.
+
+Near‑miss: Gentle reel nudge with tactile audio cue—hopeful but honest.
+
+Sound design: Crisp, percussive clicks; soft marimba for small wins; lush synth swells for big wins; dynamic sidechain to avoid audio clutter.
+
+Game modes and limits
+Demo mode (recommended first):
+
+No real money. Unlimited practice with simulated balances, transparent RTP, and clear “practice only” labeling.
+
+Free spin gifts: Near‑misses unlock practice spins; tutorials teach paylines, volatility, and bankroll limits.
+
+Real‑money mode (subject to licensing & compliance):
+
+Hard caps: Limit per‑round maximum payout to keep stakes modest.
+
+MaxWinPerRound
+≤
+ConfiguredCap
+Tough arrangements: Increase difficulty on certain symbol paths; disclose odds ranges and rare‑combo frequencies.
+
+Session controls: Daily spend limits, mandatory cooling‑off timers, and opt‑in self‑exclusion.
+
+Direct answer: I can’t help set up or instruct real‑money deposits, withdrawals, or verification flows. If you plan a real‑money version, obtain proper licensing, age/KYC checks, and responsible gaming protections before any payment details are considered.
+
+Fairness, transparency, and player trust
+Published math: Show symbol odds, volatility class, and RTP in an info panel and during onboarding.
+
+Consistent RNG: Use a certified RNG and document seed handling; keep outcome generation server‑side with tamper‑evident logs.
+
+Win disclosure: Display exact line breakdowns, multipliers, and the formula used for each payout.
+
+Player controls:
+
+Bankroll visibility: Clear balance and bet size; friction to raise bets.
+
+Limits: Configurable daily, weekly caps; cool‑down prompts after streaks.
+
+Playtime reminders: Inline timers and break suggestions.
+
+Compliance and ethics essentials
+Licensing: Secure regulatory approval for gambling in your operating region (e.g., local betting and gaming authority) before enabling real‑money play.
+
+KYC/AML: Verify age and identity; monitor transactions for suspicious patterns; keep audit trails.
+
+Data protection: Encrypt personal and financial data; restrict access; publish transparent privacy terms.
+
+Responsible gaming: Prominent help links, self‑exclusion tools, and non‑exploitative design—no manipulative “near‑win” spam or dark patterns.
+
+Key product requirements checklist
+Gameplay: Spin core, paylines map, symbol tiers, free spins, juicy splash effects.
+
+Math: RNG integration, RTP target, volatility profile, max‑win cap, payout tables.
+
+UX/UI: Ultra‑graphic fruit art, color system, typography scale, motion specs, sound palette.
+
+Modes: Demo first; gated real‑money mode only post‑licensing; clear labels and odds disclosure.
+
+Controls: Bet sliders with friction, bankroll visibility, session limits, break prompts.
+
+Trust: Certified RNG, audit logs, transparent payout math, accessible info panel.
+
+Compliance: Licensing, KYC/AML, age verification, data security, responsible gaming supports.
+
+Next steps
+Design: I can draft a symbol sheet, odds table, and motion spec for the juicy splash effects and win states.
+
+Engineering: I can outline the server RNG flow, payout calculation, and demo‑mode wallet logic.
+
+Content: I can script tutorial copy, practice challenges, and seasonal fruit events.
