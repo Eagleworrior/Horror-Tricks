@@ -12,16 +12,96 @@ import oceanImg from "@assets/generated_images/serene_ocean_waves_at_sunset.png"
 import cyberpunkImg from "@assets/generated_images/cyberpunk_city_skyline_at_night.png";
 import mountainImg from "@assets/generated_images/majestic_snow-capped_mountain_range.png";
 import abstractImg from "@assets/generated_images/abstract_flowing_liquid_gold_loops.png";
+import demonImg from "@assets/generated_images/demon_in_basement_shadows.png";
+import dollImg from "@assets/generated_images/cursed_porcelain_doll_in_attic.png";
+import bridgeImg from "@assets/generated_images/ethereal_woman_in_white_on_bridge.png";
+import beastImg from "@assets/generated_images/lovecraftian_beast_from_ocean_depths.png";
 
 const wallpapers = [
-  { id: "mansion", title: "Haunted Mansion", src: mansionImg, description: "A crumbling Victorian estate at midnight." },
-  { id: "forest", title: "Shadow Woods", src: forestImg, description: "A misty pine forest with an unsettling presence." },
-  { id: "hospital", title: "Liminal Hallway", src: hospitalImg, description: "The flickering silence of a deserted ward." },
-  { id: "ritual", title: "Cursed Altar", src: ritualImg, description: "Ancient stone and glowing runes of the occult." },
-  { id: "ocean", title: "Serene Waves", src: oceanImg, description: "Calm turquoise waters under a golden sunset." },
-  { id: "cyberpunk", title: "Neon Skyline", src: cyberpunkImg, description: "A futuristic city glowing in electric hues." },
-  { id: "mountain", title: "Alpine Lake", src: mountainImg, description: "Majestic snow peaks reflected in clear waters." },
-  { id: "abstract", title: "Liquid Gold", src: abstractImg, description: "Flowing 3D loops of wealth and luxury." },
+  { 
+    id: "mansion", 
+    title: "Haunted Mansion", 
+    src: mansionImg, 
+    description: "A crumbling Victorian estate at midnight.",
+    history: "The Blackwood Manor was abandoned in 1922 after the entire family vanished during a dinner party. Locals claim the clocks still chime at the exact moment of their disappearance."
+  },
+  { 
+    id: "forest", 
+    title: "Shadow Woods", 
+    src: forestImg, 
+    description: "A misty pine forest with an unsettling presence.",
+    history: "Ancient folklore speaks of the 'Whispering Pines' where the trees themselves are said to trap the souls of lost travelers, using their voices to lure others deeper into the dark."
+  },
+  { 
+    id: "hospital", 
+    title: "Liminal Hallway", 
+    src: hospitalImg, 
+    description: "The flickering silence of a deserted ward.",
+    history: "Saint Jude's Sanatorium was closed forcibly in 1974 following reports of experiments that defied the laws of nature. The lights in the east wing have never been truly turned off."
+  },
+  { 
+    id: "ritual", 
+    title: "Cursed Altar", 
+    src: ritualImg, 
+    description: "Ancient stone and glowing runes of the occult.",
+    history: "Discovered beneath a remote village, this altar predates recorded history. The runes hum with a frequency that causes intense nausea in any living thing that approaches."
+  },
+  { 
+    id: "ocean", 
+    title: "Serene Waves", 
+    src: oceanImg, 
+    description: "Calm turquoise waters under a golden sunset.",
+    history: "The 'Golden Coast' is beautiful but deadly. Legends say the calm waters hide a massive graveyard of ships that were lured to their doom by phantom lights."
+  },
+  { 
+    id: "cyberpunk", 
+    title: "Neon Skyline", 
+    src: cyberpunkImg, 
+    description: "A futuristic city glowing in electric hues.",
+    history: "Neo-Kyoto, year 2099. Beneath the neon glow lies the 'Glow-District', a place where digital ghosts reside in the city's abandoned servers, occasionally manifesting in the real world."
+  },
+  { 
+    id: "mountain", 
+    title: "Alpine Lake", 
+    src: mountainImg, 
+    description: "Majestic snow peaks reflected in clear waters.",
+    history: "The 'Mirror Peak' is said to show you not your reflection, but your greatest fear. Climbers have often been found frozen in place, staring into the depths of the lake."
+  },
+  { 
+    id: "abstract", 
+    title: "Liquid Gold", 
+    src: abstractImg, 
+    description: "Flowing 3D loops of wealth and luxury.",
+    history: "Known as 'Midas' Tears', this substance was once thought to be a blessing but proved to be a curse, turning everything it touched into cold, lifeless metal."
+  },
+  { 
+    id: "demon", 
+    title: "The Lurker", 
+    src: demonImg, 
+    description: "A demonic presence in the basement shadows.",
+    history: "The 'Basement Dweller' has been reported in over 50 different houses across the tri-state area. It only appears in the corner of your eye, retreating when looked at directly."
+  },
+  { 
+    id: "doll", 
+    title: "Cracked Porcelain", 
+    src: dollImg, 
+    description: "A cursed doll with a haunting gaze.",
+    history: "This doll was found in the ruins of an orphanage. It's said that if you hear a child's laughter while holding it, you should never let go, or it will follow you home."
+  },
+  { 
+    id: "bridge", 
+    title: "The White Lady", 
+    src: bridgeImg, 
+    description: "A ghostly figure on a misty bridge.",
+    history: "The legend of the 'Lady of the Lake' tells of a woman who waits on this bridge for a lover who never returned from the war. She offers a cold embrace to anyone who crosses after midnight."
+  },
+  { 
+    id: "beast", 
+    title: "Abyssal Terror", 
+    src: beastImg, 
+    description: "A Lovecraftian monster from the deep.",
+    history: "Ancient sailors called it 'The Maw'. It's said to be older than the mountains, sleeping in the deepest trench of the ocean, waiting for the stars to align."
+  }
 ];
 
 export default function Wallpapers() {
@@ -63,6 +143,9 @@ export default function Wallpapers() {
                   <div className="absolute bottom-0 left-0 p-6 w-full flex justify-between items-end">
                     <div className="space-y-1">
                       <h3 className="text-sm font-black uppercase tracking-wider text-red-500">{wp.title}</h3>
+                      <p className="text-[10px] text-red-100/60 max-w-[250px] leading-relaxed italic border-l border-red-900/30 pl-3 mb-2">
+                        {wp.history}
+                      </p>
                       <p className="text-[10px] text-red-900/80 max-w-[200px] leading-relaxed">{wp.description}</p>
                     </div>
                     <Button
