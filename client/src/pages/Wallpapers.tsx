@@ -25,8 +25,26 @@ import possessedImg from "@assets/generated_images/possessed_girl_in_bedroom_cor
 import enchantedImg from "@assets/generated_images/enchanted_misty_forest_wallpaper.png";
 import bioluminescentImg from "@assets/generated_images/animated_bioluminescent_forest_night.png";
 import firImg from "@assets/generated_images/dense_dark_fir_forest_wallpaper.png";
+import willowImg from "@assets/generated_images/animated_swinging_weeping_willow_at_night.png";
+import palmImg from "@assets/generated_images/live_swinging_tropical_palm_beach.png";
 
 const wallpapers = [
+  { 
+    id: "willow", 
+    title: "The Weeping Sway", 
+    src: willowImg, 
+    description: "A massive willow tree swinging gently in the night breeze.",
+    history: "Legend has it that this willow tree marks the site of a forgotten grave, its branches swaying to a mournful lullaby that only the wind can hear.",
+    isLive: true
+  },
+  { 
+    id: "palm", 
+    title: "Tropical Breeze", 
+    src: palmImg, 
+    description: "Graceful palm trees swinging on a sun-drenched beach.",
+    history: "A peaceful sanctuary where the rhythm of the ocean and the swaying palms create a timeless dance of nature's beauty.",
+    isLive: true
+  },
   { 
     id: "enchanted", 
     title: "Enchanted Mists", 
@@ -205,11 +223,21 @@ export default function Wallpapers() {
               transition={{ delay: idx * 0.1 }}
             >
               <Card className="bg-black/40 border-red-950/30 overflow-hidden group hover:border-red-900/50 transition-colors">
-                <CardContent className="p-0 relative aspect-video">
-                  <img
+                <CardContent className="p-0 relative aspect-video overflow-hidden">
+                  <motion.img
                     src={wp.src}
                     alt={wp.title}
                     className="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity duration-700"
+                    animate={wp.isLive ? {
+                      rotate: [0, 1, 0, -1, 0],
+                      scale: [1, 1.02, 1],
+                      x: [0, 5, 0, -5, 0]
+                    } : {}}
+                    transition={wp.isLive ? {
+                      duration: 8,
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    } : { duration: 0 }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80" />
                   <div className="absolute bottom-0 left-0 p-6 w-full flex justify-between items-end">
