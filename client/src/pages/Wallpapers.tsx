@@ -16,8 +16,24 @@ import demonImg from "@assets/generated_images/demon_in_basement_shadows.png";
 import dollImg from "@assets/generated_images/cursed_porcelain_doll_in_attic.png";
 import bridgeImg from "@assets/generated_images/ethereal_woman_in_white_on_bridge.png";
 import beastImg from "@assets/generated_images/lovecraftian_beast_from_ocean_depths.png";
+import ghostImg from "@assets/generated_images/animated_spooky_ghost_in_a_dark_attic.png";
+import fruitImg from "@assets/generated_images/live_nature_fruit_splash_wallpaper.png";
 
 const wallpapers = [
+  { 
+    id: "ghost", 
+    title: "The Attic Geist", 
+    src: ghostImg, 
+    description: "An animated translucent spirit in a dark attic.",
+    history: "Sightings of a child-like spirit in the East Wing have been documented since 1892. It is said the ghost is perpetually searching for a lost locket."
+  },
+  { 
+    id: "fruit", 
+    title: "Citrus Splash", 
+    src: fruitImg, 
+    description: "Vibrant live wallpaper of tropical fruits in water.",
+    history: "Inspired by the lush orchards of the coast, where the harvest is said to be blessed by the morning dew."
+  },
   { 
     id: "mansion", 
     title: "Haunted Mansion", 
