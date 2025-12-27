@@ -18,8 +18,40 @@ import bridgeImg from "@assets/generated_images/ethereal_woman_in_white_on_bridg
 import beastImg from "@assets/generated_images/lovecraftian_beast_from_ocean_depths.png";
 import ghostImg from "@assets/generated_images/animated_spooky_ghost_in_a_dark_attic.png";
 import fruitImg from "@assets/generated_images/live_nature_fruit_splash_wallpaper.png";
+import mirrorImg from "@assets/generated_images/haunted_mirror_with_ghostly_face.png";
+import scarecrowImg from "@assets/generated_images/cursed_scarecrow_in_cornfield.png";
+import entityImg from "@assets/generated_images/shadowy_entity_in_urban_alleyway.png";
+import possessedImg from "@assets/generated_images/possessed_girl_in_bedroom_corner.png";
 
 const wallpapers = [
+  { 
+    id: "mirror", 
+    title: "Fractured Reflection", 
+    src: mirrorImg, 
+    description: "A distorted ghostly face in a cracked antique mirror.",
+    history: "Legend says this mirror belonged to a narcissistic noble who was cursed to see his soul's decay every time he looked at his reflection."
+  },
+  { 
+    id: "scarecrow", 
+    title: "Cornfield Sentinel", 
+    src: scarecrowImg, 
+    description: "A menacing scarecrow with glowing red eyes.",
+    history: "Farmers refuse to enter the North Field after sunset. They say the scarecrow isn't stuffed with straw, but with the remains of those who trespassed."
+  },
+  { 
+    id: "entity", 
+    title: "Alleyway Stalker", 
+    src: entityImg, 
+    description: "A shadowy entity with unnaturally long limbs.",
+    history: "Urban legends in the city speak of the 'Thin Man' who only appears in rain-slicked alleys, waiting for those who walk alone at night."
+  },
+  { 
+    id: "possessed", 
+    title: "The Corner Child", 
+    src: possessedImg, 
+    description: "A young girl standing at an impossible angle.",
+    history: "This image was captured by a security camera in a foster home that was later burned to the ground. No record of the girl exists in any file."
+  },
   { 
     id: "ghost", 
     title: "The Attic Geist", 
