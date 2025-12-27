@@ -8,12 +8,20 @@ import mansionImg from "@assets/generated_images/haunted_victorian_mansion_at_ni
 import forestImg from "@assets/generated_images/shadowy_figure_in_misty_forest.png";
 import hospitalImg from "@assets/generated_images/ghostly_figure_in_hospital_hallway.png";
 import ritualImg from "@assets/generated_images/cursed_ritual_altar_in_cave.png";
+import oceanImg from "@assets/generated_images/serene_ocean_waves_at_sunset.png";
+import cyberpunkImg from "@assets/generated_images/cyberpunk_city_skyline_at_night.png";
+import mountainImg from "@assets/generated_images/majestic_snow-capped_mountain_range.png";
+import abstractImg from "@assets/generated_images/abstract_flowing_liquid_gold_loops.png";
 
 const wallpapers = [
   { id: "mansion", title: "Haunted Mansion", src: mansionImg, description: "A crumbling Victorian estate at midnight." },
   { id: "forest", title: "Shadow Woods", src: forestImg, description: "A misty pine forest with an unsettling presence." },
   { id: "hospital", title: "Liminal Hallway", src: hospitalImg, description: "The flickering silence of a deserted ward." },
   { id: "ritual", title: "Cursed Altar", src: ritualImg, description: "Ancient stone and glowing runes of the occult." },
+  { id: "ocean", title: "Serene Waves", src: oceanImg, description: "Calm turquoise waters under a golden sunset." },
+  { id: "cyberpunk", title: "Neon Skyline", src: cyberpunkImg, description: "A futuristic city glowing in electric hues." },
+  { id: "mountain", title: "Alpine Lake", src: mountainImg, description: "Majestic snow peaks reflected in clear waters." },
+  { id: "abstract", title: "Liquid Gold", src: abstractImg, description: "Flowing 3D loops of wealth and luxury." },
 ];
 
 export default function Wallpapers() {
