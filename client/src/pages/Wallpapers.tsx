@@ -1,19 +1,17 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { ChevronLeft, Download, ImageIcon, Volume2, VolumeX } from "lucide-react";
+import { ChevronLeft, Download, ImageIcon, Volume2, VolumeX, PlayCircle, PauseCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useEffect, useState, useRef } from "react";
 
-// Add a hook for ambient sound
+// Add a hook for ambient sound and story narration
 function useHorrorAmbience() {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    // Using a public low-frequency ambient drone/whisper track or synthesized sound
-    // Since we don't have local assets, we'll use a reliable horror ambient URL
-    const audio = new Audio("https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"); // Placeholder, ideally a subtle drone
+    const audio = new Audio("https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3");
     audio.loop = true;
     audio.volume = 0.2;
     audioRef.current = audio;
@@ -35,6 +33,36 @@ function useHorrorAmbience() {
   };
 
   return { isPlaying, toggle };
+}
+
+function useStoryTeller() {
+  const [speakingId, setSpeakingId] = useState<string | null>(null);
+  const synth = window.speechSynthesis;
+
+  const speak = (id: string, text: string) => {
+    if (speakingId === id) {
+      synth.cancel();
+      setSpeakingId(null);
+      return;
+    }
+
+    synth.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    
+    // Choose a creepy voice if available
+    const voices = synth.getVoices();
+    const deepVoice = voices.find(v => v.name.toLowerCase().includes('google uk english male') || v.name.toLowerCase().includes('male'));
+    if (deepVoice) utterance.voice = deepVoice;
+    
+    utterance.pitch = 0.5;
+    utterance.rate = 0.8;
+    
+    utterance.onend = () => setSpeakingId(null);
+    synth.speak(utterance);
+    setSpeakingId(id);
+  };
+
+  return { speakingId, speak };
 }
 
 import mansionImg from "@assets/generated_images/haunted_victorian_mansion_at_night.png";
@@ -295,6 +323,7 @@ const wallpapers = [
 
 export default function Wallpapers() {
   const { isPlaying, toggle } = useHorrorAmbience();
+  const { speakingId, speak } = useStoryTeller();
 
   return (
     <div className="min-h-screen bg-[#050000] text-red-100 font-mono selection:bg-red-950/50 selection:text-red-200">
@@ -351,6 +380,20 @@ export default function Wallpapers() {
                     } : { duration: 0 }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80" />
+                  <div className="absolute top-4 right-4 z-10">
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      className="text-red-500 hover:bg-red-950/50 rounded-full"
+                      onClick={() => speak(wp.id, `${wp.title}. ${wp.history}`)}
+                    >
+                      {speakingId === wp.id ? (
+                        <PauseCircle className="w-6 h-6 animate-pulse" />
+                      ) : (
+                        <PlayCircle className="w-6 h-6" />
+                      )}
+                    </Button>
+                  </div>
                   <div className="absolute bottom-0 left-0 p-4 md:p-6 w-full flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
                     <div className="space-y-1">
                       <h3 className="text-sm font-black uppercase tracking-wider text-red-500">{wp.title}</h3>
