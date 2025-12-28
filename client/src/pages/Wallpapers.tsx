@@ -1,8 +1,41 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { ChevronLeft, Download, ImageIcon } from "lucide-react";
+import { ChevronLeft, Download, ImageIcon, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { useEffect, useState, useRef } from "react";
+
+// Add a hook for ambient sound
+function useHorrorAmbience() {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    // Using a public low-frequency ambient drone/whisper track or synthesized sound
+    // Since we don't have local assets, we'll use a reliable horror ambient URL
+    const audio = new Audio("https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"); // Placeholder, ideally a subtle drone
+    audio.loop = true;
+    audio.volume = 0.2;
+    audioRef.current = audio;
+
+    return () => {
+      audio.pause();
+      audio.src = "";
+    };
+  }, []);
+
+  const toggle = () => {
+    if (!audioRef.current) return;
+    if (isPlaying) {
+      audioRef.current.pause();
+    } else {
+      audioRef.current.play().catch(e => console.log("Audio play failed:", e));
+    }
+    setIsPlaying(!isPlaying);
+  };
+
+  return { isPlaying, toggle };
+}
 
 import mansionImg from "@assets/generated_images/haunted_victorian_mansion_at_night.png";
 import forestImg from "@assets/generated_images/shadowy_figure_in_misty_forest.png";
@@ -31,8 +64,17 @@ import breathingImg from "@assets/generated_images/animated_breathing_demonic_en
 import flickeringImg from "@assets/generated_images/live_flickering_haunted_hospital_hallway_ghost.png";
 import swayingImg from "@assets/generated_images/animated_swaying_cursed_scarecrow_at_midnight.png";
 import twitchingImg from "@assets/generated_images/live_twitching_possessed_porcelain_doll_attic.png";
+import busImg from "@assets/generated_images/animated_horror_bus_with_ghostly_children_inside.png";
 
 const wallpapers = [
+  { 
+    id: "bus", 
+    title: "The Midnight Route", 
+    src: busImg, 
+    description: "A rusted school bus filled with ghostly children.",
+    history: "This bus was lost in the Great Fog of 1984. Every night at exactly 3:33 AM, it reappears on the mountain pass, carrying passengers who never aged a day.",
+    isLive: true
+  },
   { 
     id: "breathing", 
     title: "Abyssal Breath", 
@@ -252,6 +294,8 @@ const wallpapers = [
 ];
 
 export default function Wallpapers() {
+  const { isPlaying, toggle } = useHorrorAmbience();
+
   return (
     <div className="min-h-screen bg-[#050000] text-red-100 font-mono selection:bg-red-950/50 selection:text-red-200">
       {/* HUD Header */}
@@ -268,6 +312,16 @@ export default function Wallpapers() {
             <h1 className="text-xs uppercase tracking-[0.3em] font-black text-red-900">Wallpaper Manifest</h1>
           </div>
         </div>
+        
+        <Button 
+          variant="ghost" 
+          size="sm" 
+          onClick={toggle}
+          className="text-red-900 hover:text-red-500 gap-2 uppercase font-mono text-[10px] tracking-widest h-8"
+        >
+          {isPlaying ? <Volume2 className="w-3 h-3" /> : <VolumeX className="w-3 h-3" />}
+          <span className="hidden sm:inline">{isPlaying ? "Mute Ambience" : "Play Ambience"}</span>
+        </Button>
       </header>
 
       <main className="max-w-7xl mx-auto p-4 md:p-8">
