@@ -16,7 +16,15 @@ export default function Home() {
   };
 
   return (
-    <div className="bg-background min-h-screen text-foreground selection:bg-red-900 selection:text-white overflow-x-hidden">
+    <div className="bg-background min-h-screen text-foreground selection:bg-red-900 selection:text-white overflow-x-hidden select-none touch-none">
+      <style dangerouslySetInnerHTML={{ __html: `
+        @media (pointer: coarse) {
+          * { -webkit-touch-callout: none !important; }
+        }
+        @media print {
+          body { display: none !important; }
+        }
+      `}} />
       
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 px-4 md:px-6 py-4 flex justify-between items-center mix-blend-difference">

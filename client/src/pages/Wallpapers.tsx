@@ -93,8 +93,98 @@ import flickeringImg from "@assets/generated_images/live_flickering_haunted_hosp
 import swayingImg from "@assets/generated_images/animated_swaying_cursed_scarecrow_at_midnight.png";
 import twitchingImg from "@assets/generated_images/live_twitching_possessed_porcelain_doll_attic.png";
 import busImg from "@assets/generated_images/animated_horror_bus_with_ghostly_children_inside.png";
+import statueImg from "@assets/generated_images/animated_weeping_statue_in_cathedral_ruins.png";
+import shadowedNurseryImg from "@assets/generated_images/live_shadowed_figure_in_child_nursery.png";
+import eldritchEyeImg from "@assets/generated_images/animated_eldritch_eye_in_the_sky_fog.png";
+import basementHandsImg from "@assets/generated_images/live_pale_hands_reaching_from_basement_grate.png";
+import frozenFaceImg from "@assets/generated_images/animated_distorted_reflection_in_frozen_lake.png";
+import tortureCagesImg from "@assets/generated_images/live_hanging_cages_in_torture_chamber.png";
+import glitchyTvImg from "@assets/generated_images/animated_glitchy_tv_in_abandoned_living_room.png";
+import operatingRoomImg from "@assets/generated_images/live_skinless_entity_in_operating_room.png";
+import burningEffigyImg from "@assets/generated_images/animated_burning_effigy_in_midnight_woods.png";
+import sunkenShipImg from "@assets/generated_images/live_sunken_ghost_ship_in_deep_ocean.png";
 
 const wallpapers = [
+  { 
+    id: "statue", 
+    title: "The Weeping Gothic", 
+    src: statueImg, 
+    description: "A marble statue weeping black tears in cathedral ruins.",
+    history: "Legend says the statue cries for the souls lost during the Great Plague. Those who touch the tears are said to be marked for the next harvest.",
+    isLive: true
+  },
+  { 
+    id: "nursery", 
+    title: "Nursery Shadow", 
+    src: shadowedNurseryImg, 
+    description: "A dark figure watching over a moonlit nursery.",
+    history: "The 'Night Nanny' only appears in houses with empty cradles. She is not there to protect, but to fill the void with something much darker.",
+    isLive: true
+  },
+  { 
+    id: "eldritch-eye", 
+    title: "The Sky's Pupil", 
+    src: eldritchEyeImg, 
+    description: "A massive eldritch eye opening in the storm clouds.",
+    history: "When the sky blinks, the world forgets. Ancient texts warn that if the eye ever fully opens, our reality will be blinked out of existence.",
+    isLive: true
+  },
+  { 
+    id: "basement-hands", 
+    title: "The Floor Grate", 
+    src: basementHandsImg, 
+    description: "Pale hands reaching from beneath a basement floor.",
+    history: "Industrial basements in the Rust Belt often have these grates. Workers reported hearing scratching and seeing fingers reaching for their ankles.",
+    isLive: true
+  },
+  { 
+    id: "frozen-face", 
+    title: "Sub-Zero Scream", 
+    src: frozenFaceImg, 
+    description: "A screaming face trapped beneath the ice of a lake.",
+    history: "Lake Ominous never fully thaws. They say the faces belong to those who tried to walk across the thin ice and were pulled down by what lives below.",
+    isLive: true
+  },
+  { 
+    id: "torture-cages", 
+    title: "Iron Purgatory", 
+    src: tortureCagesImg, 
+    description: "Iron cages swaying in a dark stone chamber.",
+    history: "These cages were once used to house 'The Unspeakable'. Now empty, they still sway with the weight of the invisible souls still trapped inside.",
+    isLive: true
+  },
+  { 
+    id: "glitch-tv", 
+    title: "Channel Zero", 
+    src: glitchyTvImg, 
+    description: "A flickering CRT television in an abandoned room.",
+    history: "There is a hidden frequency between channels. If you find it, you don't watch the TV—the TV watches you.",
+    isLive: true
+  },
+  { 
+    id: "operating-room", 
+    title: "Surgical Error", 
+    src: operatingRoomImg, 
+    description: "A skinless entity sitting in a blood-stained OR.",
+    history: "Dr. Aristhor's experiments weren't meant to save lives, but to see how much of a soul could remain without a body. The answer sits on that table.",
+    isLive: true
+  },
+  { 
+    id: "burning-effigy", 
+    title: "The Wicker Flame", 
+    src: burningEffigyImg, 
+    description: "A massive effigy burning in the midnight woods.",
+    history: "Every seven years, the village of Oakhaven lights the Wicker Man. They say the smoke carries their sins away, but the screams say otherwise.",
+    isLive: true
+  },
+  { 
+    id: "sunken-ship", 
+    title: "The Abyssal Ghost", 
+    src: sunkenShipImg, 
+    description: "A skeletal ship resting on the deep ocean floor.",
+    history: "The 'SS Marauder' didn't sink due to a storm. It was dragged down. Now it serves as a palace for the Abyssal Queen's drowned court.",
+    isLive: true
+  },
   { 
     id: "bus", 
     title: "The Midnight Route", 
@@ -325,8 +415,41 @@ export default function Wallpapers() {
   const { isPlaying, toggle } = useHorrorAmbience();
   const { speakingId, speak } = useStoryTeller();
 
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      const blanker = document.getElementById('blanker');
+      if (document.visibilityState === 'hidden' && blanker) {
+        blanker.style.visibility = 'visible';
+      } else if (blanker) {
+        blanker.style.visibility = 'hidden';
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
+  }, []);
+
   return (
-    <div className="min-h-screen bg-[#050000] text-red-100 font-mono selection:bg-red-950/50 selection:text-red-200">
+    <div className="min-h-screen bg-[#050000] text-red-100 font-mono selection:bg-red-950/50 selection:text-red-200 select-none touch-none">
+      <style dangerouslySetInnerHTML={{ __html: `
+        @media (pointer: coarse) {
+          * { -webkit-touch-callout: none !important; }
+        }
+        @media print {
+          body { display: none !important; }
+        }
+        .screenshot-blocker {
+          position: fixed;
+          inset: 0;
+          background: black;
+          z-index: 9999;
+          visibility: hidden;
+        }
+        @media (max-width: 1024px) {
+          /* Attempt to block screen recording/shots on some mobile browsers */
+          body { -webkit-user-select: none; }
+        }
+      `}} />
+      <div className="screenshot-blocker" id="blanker" />
       {/* HUD Header */}
       <header className="p-6 border-b border-red-950/30 flex justify-between items-center bg-black/90 backdrop-blur-md sticky top-0 z-50">
         <div className="flex items-center gap-4">
