@@ -19,24 +19,24 @@ export default function Home() {
     <div className="bg-background min-h-screen text-foreground selection:bg-red-900 selection:text-white overflow-x-hidden">
       
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 px-6 py-4 flex justify-between items-center mix-blend-difference">
-        <div className="text-xl font-display font-bold tracking-widest uppercase">
+      <nav className="fixed top-0 left-0 right-0 z-50 px-4 md:px-6 py-4 flex justify-between items-center mix-blend-difference">
+        <div className="text-lg md:text-xl font-display font-bold tracking-widest uppercase shrink-0">
           Forest of <span className="text-red-500">Echoes</span>
         </div>
-        <div className="flex gap-4">
+        <div className="flex gap-2 md:gap-4 items-center">
           <Link href="/wallpapers">
-            <button className="px-4 py-2 border border-red-900/50 text-red-500 font-mono text-xs uppercase hover:bg-red-950/20 transition-colors flex items-center gap-2">
-              <ImageIcon className="w-3 h-3" /> Wallpapers
+            <button className="px-2 md:px-4 py-2 border border-red-900/50 text-red-500 font-mono text-[10px] md:text-xs uppercase hover:bg-red-950/20 transition-colors flex items-center gap-1 md:gap-2">
+              <ImageIcon className="w-3 h-3" /> <span className="hidden sm:inline">Wallpapers</span><span className="sm:hidden">Gallery</span>
             </button>
           </Link>
           <Link href="/game">
-            <button className="px-4 py-2 bg-red-600 text-white font-mono text-xs uppercase hover:bg-red-700 transition-colors">
+            <button className="px-2 md:px-4 py-2 bg-red-600 text-white font-mono text-[10px] md:text-xs uppercase hover:bg-red-700 transition-colors">
               Play Demo
             </button>
           </Link>
           <button 
             onClick={scrollToSignup}
-            className="hidden md:block px-4 py-2 border border-white/50 font-mono text-xs uppercase hover:bg-white hover:text-black transition-colors"
+            className="hidden lg:block px-4 py-2 border border-white/50 font-mono text-xs uppercase hover:bg-white hover:text-black transition-colors"
           >
             Join Waitlist
           </button>

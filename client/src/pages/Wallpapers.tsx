@@ -270,8 +270,8 @@ export default function Wallpapers() {
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto p-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <main className="max-w-7xl mx-auto p-4 md:p-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-8">
           {wallpapers.map((wp, idx) => (
             <motion.div
               key={wp.id}
@@ -297,18 +297,18 @@ export default function Wallpapers() {
                     } : { duration: 0 }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80" />
-                  <div className="absolute bottom-0 left-0 p-6 w-full flex justify-between items-end">
+                  <div className="absolute bottom-0 left-0 p-4 md:p-6 w-full flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
                     <div className="space-y-1">
                       <h3 className="text-sm font-black uppercase tracking-wider text-red-500">{wp.title}</h3>
-                      <p className="text-[10px] text-red-100/60 max-w-[250px] leading-relaxed italic border-l border-red-900/30 pl-3 mb-2">
+                      <p className="text-[9px] md:text-[10px] text-red-100/60 max-w-full sm:max-w-[250px] md:max-w-[300px] leading-relaxed italic border-l border-red-900/30 pl-3 mb-2">
                         {wp.history}
                       </p>
-                      <p className="text-[10px] text-red-900/80 max-w-[200px] leading-relaxed">{wp.description}</p>
+                      <p className="text-[9px] md:text-[10px] text-red-900/80 max-w-full sm:max-w-[200px] leading-relaxed">{wp.description}</p>
                     </div>
                     <Button
                       size="sm"
                       variant="outline"
-                      className="border-red-950/50 text-red-900 hover:bg-red-950/30 h-8"
+                      className="border-red-950/50 text-red-900 hover:bg-red-950/30 h-8 w-full sm:w-auto"
                       asChild
                     >
                       <a href={wp.src} download={`horror-wallpaper-${wp.id}.png`}>
