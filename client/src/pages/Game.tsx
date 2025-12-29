@@ -98,14 +98,25 @@ export default function Game() {
             <p className="font-mono text-gray-500 text-sm tracking-widest uppercase">Chronicles of 824 AD</p>
           </motion.div>
 
-          <Button 
-            onClick={() => startMutation.mutate()}
-            disabled={startMutation.isPending}
-            className="w-full h-20 bg-transparent hover:bg-red-950/20 border-2 border-red-900 text-red-500 font-display text-2xl uppercase tracking-[0.3em] transition-all duration-500 hover:shadow-[0_0_30px_rgba(153,27,27,0.4)] relative group overflow-hidden"
-          >
-            <div className="absolute inset-0 bg-red-900/10 -translate-x-full group-hover:translate-x-0 transition-transform duration-500" />
-            <span className="relative z-10">{startMutation.isPending ? "RESURRECTING..." : "DESCEND"}</span>
-          </Button>
+          <div className="flex flex-col gap-4 w-full">
+            <Button 
+              onClick={() => startMutation.mutate()}
+              disabled={startMutation.isPending}
+              className="w-full h-20 bg-transparent hover:bg-red-950/20 border-2 border-red-900 text-red-500 font-display text-2xl uppercase tracking-[0.3em] transition-all duration-500 hover:shadow-[0_0_30px_rgba(153,27,27,0.4)] relative group overflow-hidden"
+            >
+              <div className="absolute inset-0 bg-red-900/10 -translate-x-full group-hover:translate-x-0 transition-transform duration-500" />
+              <span className="relative z-10">{startMutation.isPending ? "RESURRECTING..." : "DESCEND"}</span>
+            </Button>
+            
+            <Link href="/wallpapers" className="w-full">
+              <Button 
+                variant="outline"
+                className="w-full h-14 border border-red-900/30 text-red-900/60 hover:text-red-500 hover:border-red-500 font-mono uppercase tracking-widest text-xs"
+              >
+                Wallpaper Manifest
+              </Button>
+            </Link>
+          </div>
         </div>
       </div>
     );

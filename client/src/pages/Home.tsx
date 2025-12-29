@@ -86,12 +86,23 @@ export default function Home() {
             Run, hide, craft, survive… the forest <span className="text-red-500 font-bold italic">remembers</span>.
           </motion.p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Link href="/game">
+            <Link href="/wallpapers">
               <motion.button
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 1, duration: 1 }}
+                className="group relative px-8 py-4 border border-red-600/50 text-red-500 font-display uppercase tracking-widest overflow-hidden transition-all hover:bg-red-950/20"
+              >
+                <span className="relative flex items-center gap-2">
+                  <ImageIcon className="w-4 h-4" /> Wallpaper Gallery
+                </span>
+              </motion.button>
+            </Link>
+            <Link href="/game">
+              <motion.button
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 1.1, duration: 1 }}
                 className="group relative px-8 py-4 bg-red-600 text-white font-display uppercase tracking-widest overflow-hidden transition-all hover:bg-red-700"
               >
                 <span className="relative flex items-center gap-2 transition-colors">
