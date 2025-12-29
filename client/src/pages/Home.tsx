@@ -86,6 +86,7 @@ export default function Home() {
             Run, hide, craft, survive… the forest <span className="text-red-500 font-bold italic">remembers</span>.
           </motion.p>
 
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link href="/wallpapers">
               <motion.button
                 initial={{ opacity: 0 }}

@@ -113,7 +113,7 @@ export default function Game() {
                 variant="outline"
                 className="w-full h-14 border border-red-900/30 text-red-900/60 hover:text-red-500 hover:border-red-500 font-mono uppercase tracking-widest text-xs"
               >
-                Wallpaper Manifest
+                <ImageIcon className="w-4 h-4 mr-2" /> Wallpaper Manifest
               </Button>
             </Link>
           </div>
